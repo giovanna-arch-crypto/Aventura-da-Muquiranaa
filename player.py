@@ -19,11 +19,13 @@ class Player:
             self.altura,
         )
         #movimentação
-        def move(self):
-            teclas = pygame.key.get_pressed()
-            if teclas [pygame.K_d]:
-               self.rect.x += self.velocidade
-            if teclas [pygame.K_a]:
-                self.rect.x -= self.velocidade
-        def draw(self, tela):
-            pygame.draw.rect(tela, self.cor, self.rect)
+    def move(self):
+        #movimentação A D
+        teclas = pygame.key.get_pressed()
+        if teclas [pygame.K_d]:
+            self.rect.x += self.velocidade
+        if teclas [pygame.K_a]:
+            self.rect.x -= self.velocidade
+    #desenha o personagem na tela
+    def draw(self, tela):
+        pygame.draw.rect(tela, self.cor, self.rect)
