@@ -8,7 +8,7 @@ class Player:
         self.largura = 32
         self.altura = 48
         #velocidade
-        self.velocidade = 3
+        self.velocidade = 4.5
         #cor
         self.cor = (255, 217, 0)
 
