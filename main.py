@@ -17,7 +17,7 @@ from src.player import Player
 player = Player()
 
 #cupons
-from src.pontos import Cupons
+from src.pontos import Cupons, soma
 grupo_cupons = pygame.sprite.Group()
 for i in range(4):
     cupom = Cupons()
@@ -35,11 +35,13 @@ while rodando:
     player.move()
     dt = relogio.tick(60) / 1000.0
     tela.fill(preto)
-    for cupom in grupo_cupons:
-        cupom.movimento(dt)
-        cupom.draw(tela)
     texto = fonte.render(f"Pontuação: {total}", True, (255, 255, 255))
     tela.blit(texto, (10, 10))
+    for cupom in grupo_cupons:
+        cupom.movimento(dt)
+        cupom.draw(cupom.funcao,tela)
+        if player.rect.colliderect(cupom.rect):
+            total = soma(cupom.funcao,total)
     player.draw(tela)
     pygame.display.flip()
     
