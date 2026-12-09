@@ -17,11 +17,11 @@ from src.player import Player
 player = Player()
 
 #cupons
-from src.pontos import Cupons, soma
+from src.pontos import cupons, soma
 grupo_cupons = pygame.sprite.Group()
 for i in range(4):
-    cupom = Cupons()
-    grupo_cupons.add(cupom) #vai criar um grupo que vai armazenar os 4 cupons
+    cupom = cupons
+    grupo_cupons.add(cupons) #vai criar um grupo que vai armazenar os 4 cupons
 
 #pontuação
 total = 0
@@ -42,10 +42,13 @@ while rodando:
         if player.rect.colliderect(cupom.rect):
             total = soma(cupom.funcao,total)
             cupom.kill()
-            cupom = Cupons()
-            grupo_cupons.add(cupom)
+            cupom = cupons()
+            grupo_cupons.add(cupons)
         if total >= 500:
             cupom.kill()
+        if total < 0:
+            cupom.kill()
+            
     player.draw(tela)
     pygame.display.flip()
     
