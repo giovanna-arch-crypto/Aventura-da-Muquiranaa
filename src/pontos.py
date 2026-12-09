@@ -45,3 +45,5 @@ class Cupons(pygame.sprite.Sprite):
             self.funcao = random.choice([10,25,50,-10,-25])
             self.rect.x = self.x
             self.rect.y = self.y
+    def morte(self):
+        Cupons.kill()

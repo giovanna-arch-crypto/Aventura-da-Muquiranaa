@@ -22,7 +22,6 @@ grupo_cupons = pygame.sprite.Group()
 for i in range(4):
     cupom = Cupons()
     grupo_cupons.add(cupom) #vai criar um grupo que vai armazenar os 4 cupons
-cupons = Cupons()
 
 #pontuação
 total = 0
@@ -42,6 +41,11 @@ while rodando:
         cupom.draw(cupom.funcao,tela)
         if player.rect.colliderect(cupom.rect):
             total = soma(cupom.funcao,total)
+            cupom.kill()
+            cupom = Cupons()
+            grupo_cupons.add(cupom)
+        if total >= 500:
+            cupom.kill()
     player.draw(tela)
     pygame.display.flip()
     
