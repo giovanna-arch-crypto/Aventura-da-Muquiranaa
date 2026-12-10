@@ -54,6 +54,7 @@ preto = (0, 0, 0)
 vermelho = (180, 30, 30)
 
 sla = {
+    "opcoes": ["1", "2", "3"],
     "selecionado": 0,
 }
 from vida import Sistema_Vida, Sistema_Vida_Boss
