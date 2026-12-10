@@ -13,7 +13,7 @@ rodando = True
 relogio = pygame.time.Clock()
 
 #personagem
-from src.player import Player, move, draw
+from src.player import Player, move, draw, animar
 
 #cupons
 from src.pontos import criar_cupom, movimento, draw_cupom, soma
@@ -44,7 +44,10 @@ while rodando:
         if total >= 500:
             grupo_cupons.clear()
         if total < 0:
-            grupo_cupons.clear()     
+            grupo_cupons.clear()  
+    move(Player)
+    dt = relogio.tick(60)/1000.0
+    animar(Player, dt)   
     draw(Player, tela)
     pygame.display.flip()
     
