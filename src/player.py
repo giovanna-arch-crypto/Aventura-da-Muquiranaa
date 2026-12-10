@@ -1,5 +1,5 @@
 import pygame
-style_sheet = pygame.image.load("assets/backgrounds/style_sheet_mulkirana_limpo.png").convert_alpha()
+style_sheet = pygame.image.load("Mulquirana-life/assets/backgrounds/style_sheet_mulkirana_limpo.png").convert_alpha()
 
 LARG_frame = style_sheet.get_width() // 8
 ALT_frame = style_sheet.get_height() // 3     
@@ -14,7 +14,7 @@ def carregar_frames (linha, quantd):
            (x, y, LARG_frame, ALT_frame)
 )
 
-        frame = pygame.transform.scale(frame,(60, 76))
+        frame = pygame.transform.scale(frame,(120, 146))
         frames.append(frame)
     return frames
 
@@ -28,8 +28,8 @@ Player = {
     "x" : 300,
     "y" : 400,
     #dimensões
-    "largura": 60,
-    "altura": 76,
+    "largura": 120,
+    "altura": 146,
     #velocidade
     "velocidade": 6.6,
     #cor
