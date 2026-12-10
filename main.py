@@ -6,8 +6,11 @@ largura = 800
 altura = 600
 tela = pygame.display.set_mode((largura, altura))
 pygame.display.set_caption("Muquirana Life")
+
 #background
-background = pygame.image.load("assets/backgrounds/fundo supermercado.png")
+import os
+print(os.getcwd())
+background = pygame.image.load("Aventura-da-muquiranaa/assets/backgrounds/fundo supermercado.png")
 background = pygame.transform.scale(
     background,
     (800, 600)
@@ -19,8 +22,10 @@ preto = (0, 0, 0)
 estado = "menu"
 rodando = True
 relogio = pygame.time.Clock()
+
 #derrota
 from src.derrota import desenhar_derrota
+
 #personagem
 from src.player import Player, move, draw
 
@@ -30,6 +35,7 @@ grupo_cupons = []
 for i in range(4):
     cupom = criar_cupom()
     grupo_cupons.append(cupom) #vai criar um grupo que vai armazenar os 4 cupons
+
 #pontuação
 total = 0
 fonte = pygame.font.Font(None, 36) #pra mostrar a pontuação na tela
@@ -47,11 +53,20 @@ while rodando:
                         estado = "jogo"
                     elif resultado == "sair":
                         rodando = False
+        if estado == "derrota":
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_r:
+                    total = 0
+                    grupo_cupons.clear()
+                    for i in range(4):
+                        cupom = criar_cupom()
+                        grupo_cupons.append(cupom)
+                    estado = "jogo"
     #desenho do menu
     if estado == "menu":
         desenhar_menu(tela)
     elif estado == "jogo":
-        tela.blit(background)
+        tela.blit(background, (0,0))
         move(Player)
         dt = relogio.tick(60) / 1000.0
         texto = fonte.render(f"Pontuação: {total}", True, (255, 255, 255))
@@ -65,15 +80,10 @@ while rodando:
             if total >= 500:
                 grupo_cupons.clear()
             if total < 0:
-                #grupo_cupons.clear()
                 estado = "derrota"
-                desenhar_derrota(tela)
-                if evento.type == pygame.KEYDOWN:
-                    if evento.key == pygame.K_r:
-                        estado = "jogo"
-
         draw(Player, tela)
-    
+    elif estado == "derrota":
+        desenhar_derrota(tela)
     pygame.display.flip()
     
 
