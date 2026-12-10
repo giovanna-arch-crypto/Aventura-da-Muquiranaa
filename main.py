@@ -84,6 +84,7 @@ while rodando:
     elif estado == "derrota":
         desenhar_derrota(tela)
     pygame.display.flip()
+
     
 
 pygame.quit
