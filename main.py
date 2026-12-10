@@ -29,6 +29,8 @@ grupo_cupons = []
 for i in range(4):
     cupom = criar_cupom()
     grupo_cupons.append(cupom) #vai criar um grupo que vai armazenar os 4 cupons
+#pausa
+from src.pausa import desenhar_pausa, controle_pausa, selec_opcaopausa
 #pontuação
 total = 0
 fonte = pygame.font.Font(None, 36) #pra mostrar a pontuação na tela
@@ -46,6 +48,24 @@ while rodando:
                         estado = "jogo"
                     elif resultado == "sair":
                         rodando = False
+        elif estado == "jogo":
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_ESCAPE:
+                    estado = "pausado"
+        #menu de pausa
+        elif estado == "pausado":
+            controle_pausa(evento)
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_ESCAPE:
+                    estado = "jogo"
+                elif evento.key == pygame.K_RETURN:
+                    resultado = selec_opcaopausa()
+                    if resultado == "continuar":
+                        estado = "jogo"
+                elif resultado == "menu":
+                    estado = "menu"
+                elif resultado == "sair":
+                    rodando = False
     #desenho do menu
     if estado == "menu":
         desenhar_menu(tela)
@@ -66,6 +86,8 @@ while rodando:
             if total < 0:
                 grupo_cupons.clear()     
         draw(Player, tela)
+    elif estado == "pausado":
+        desenhar_pausa(tela)
     
     pygame.display.flip()
     
