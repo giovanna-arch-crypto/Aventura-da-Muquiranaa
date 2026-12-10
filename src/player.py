@@ -2,7 +2,7 @@ import pygame
 Player = {
     #posições
     "x" : 300,
-    "y" : 400,
+    "y" : 450,
     #dimensões
     "largura": 32,
     "altura": 48,
@@ -30,12 +30,12 @@ def move(p):
         #bordas
         if p["rect"].left < 0:
             p["rect"].left = 0
-        if p["rect"].right > 450:
-            p["rect"].right = 450
+        if p["rect"].right > 550:
+            p["rect"].right = 550
         if p["rect"].top < 0:
             p["rect"].top = 0
-        if p["rect"].bottom > 600:
-            p["rect"].bottom = 600
+        if p["rect"].bottom > 750:
+            p["rect"].bottom = 750
     #desenha o personagem na tela
 def draw(p, tela):
         pygame.draw.rect(tela, p["cor"], p["rect"])

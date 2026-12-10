@@ -5,7 +5,7 @@ def criar_cupom():
         #posições
         "funcao": random.choice([10,25,50,-10,-25]), #pra escolher uma função aleatória dentro do vetor
         "x": random.randint(0, 550), #pra aparecer em cantos aleatórios
-        "y": random.randint(-700, -50),
+        "y": random.randint(-750, -50),
         #dimensões
         "largura": 10,
         "altura": 20,
@@ -28,7 +28,7 @@ def movimento(cupom, dt):
         cupom["vy"] += cupom["gravidade"] * dt #aumenta a velocidade de acordo com a gravidade
         cupom["y"] += cupom["vy"] * dt #aplica a velocidade na posição do y
         cupom["rect"].y = cupom["y"] #atualiza o retângulo para a posição correspondente
-        if cupom["y"] > 425:
+        if cupom["y"] > 480:
             cupom["x"] = random.randint(0, 550)
             cupom["y"] = random.randint(-700, -50)
             cupom["vy"] = 180.0
