@@ -49,18 +49,21 @@ situação = True
 dano = False
 vidas = [3,3] #o primeiro é do player, o segundo é do boss
 def Sistema_Boss_Fight():
-    while situação != False or Vidas[2] != 0:
-        i = 1
+    i = 0
+    while situação != False or vidas[1] != 0:
         resposta = 0
         rollP = random.randint(1, 20) #rolagem do player
         rollB = random.randint(1,20) #rolagem do boss
+        if rollP == rollB:
+            rollP = random.randint(1, 20)
+            rollB = random.randint(1,20)
         if rollP > rollB:
             print(dialogosB[i])
             print(dialogosP[i])
-            resposta = input(int("Digite 1, 2 ou 3 para escolher a resposta:"))
+            resposta = int(input("Digite 1, 2 ou 3 para escolher a resposta:"))
             print(dialogosP[i][resposta])
-            vidas[2] = Sistema_Vida_Boss(vidas[2])
+            vidas[2] = Sistema_Vida_Boss(vidas[1])
         else:
             print(dialogosB[i])
-            vidas[1] = Sistema_Vida(vidas[1])
+            vidas[1] = Sistema_Vida(vidas[0])
         i += 1
