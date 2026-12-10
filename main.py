@@ -35,7 +35,12 @@ grupo_cupons = []
 for i in range(4):
     cupom = criar_cupom()
     grupo_cupons.append(cupom) #vai criar um grupo que vai armazenar os 4 cupons
+<<<<<<< HEAD
 
+=======
+#pausa
+from src.pausa import desenhar_pausa, controle_pausa, selec_opcaopausa
+>>>>>>> 10997ea185713f46a8f8c17b81c4ea7c32764957
 #pontuação
 total = 0
 fonte = pygame.font.Font(None, 36) #pra mostrar a pontuação na tela
@@ -53,6 +58,7 @@ while rodando:
                         estado = "jogo"
                     elif resultado == "sair":
                         rodando = False
+<<<<<<< HEAD
         if estado == "derrota":
             if evento.type == pygame.KEYDOWN:
                 if evento.key == pygame.K_r:
@@ -62,6 +68,26 @@ while rodando:
                         cupom = criar_cupom()
                         grupo_cupons.append(cupom)
                     estado = "jogo"
+=======
+        elif estado == "jogo":
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_ESCAPE:
+                    estado = "pausado"
+        #menu de pausa
+        elif estado == "pausado":
+            controle_pausa(evento)
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_ESCAPE:
+                    estado = "jogo"
+                elif evento.key == pygame.K_RETURN:
+                    resultado = selec_opcaopausa()
+                    if resultado == "continuar":
+                        estado = "jogo"
+                elif resultado == "menu":
+                    estado = "menu"
+                elif resultado == "sair":
+                    rodando = False
+>>>>>>> 10997ea185713f46a8f8c17b81c4ea7c32764957
     #desenho do menu
     if estado == "menu":
         desenhar_menu(tela)
@@ -82,8 +108,14 @@ while rodando:
             if total < 0:
                 estado = "derrota"
         draw(Player, tela)
+<<<<<<< HEAD
     elif estado == "derrota":
         desenhar_derrota(tela)
+=======
+    elif estado == "pausado":
+        desenhar_pausa(tela)
+    
+>>>>>>> 10997ea185713f46a8f8c17b81c4ea7c32764957
     pygame.display.flip()
     
 
