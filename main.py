@@ -13,8 +13,7 @@ rodando = True
 relogio = pygame.time.Clock()
 
 #personagem
-from src.player import Player
-player = Player()
+from src.player import Player, move, draw
 
 #cupons
 from src.pontos import criar_cupom, movimento, draw_cupom, soma
@@ -31,7 +30,7 @@ while rodando:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             rodando = False
-    player.move()
+    move(Player)
     dt = relogio.tick(60) / 1000.0
     tela.fill(preto)
     texto = fonte.render(f"Pontuação: {total}", True, (255, 255, 255))
@@ -39,14 +38,14 @@ while rodando:
     for i, cupom in enumerate(grupo_cupons):
         movimento(cupom, dt)
         draw_cupom(cupom, cupom["funcao"],tela)
-        if player.rect.colliderect(cupom["rect"]):  
+        if Player["rect"].colliderect(cupom["rect"]):  
             total = soma(cupom["funcao"],total)
             grupo_cupons[i] = criar_cupom()
         if total >= 500:
             grupo_cupons.clear()
         if total < 0:
             grupo_cupons.clear()     
-    player.draw(tela)
+    draw(Player, tela)
     pygame.display.flip()
     
 
