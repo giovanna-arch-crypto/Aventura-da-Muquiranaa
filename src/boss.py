@@ -42,7 +42,20 @@ dialogosB = [
     "Se você tá dura, era melhor ter ficado em casa!",
     "Você é louca! Eu vou chamar a polícia!!!"
 ]
+#fundo boss final
+backgroundBoss = pygame.image.load("Aventura-da-muquiranaa/assets/backgrounds/gerente-bravo.jpg")
+backgroundBoss = pygame.transform.scale(
+    backgroundBoss,
+    (800, 600)
+)
 
+#cores
+preto = (0, 0, 0)
+vermelho = (180, 30, 30)
+
+sla = {
+    "selecionado": 0,
+}
 from vida import Sistema_Vida, Sistema_Vida_Boss
 import random
 situação = True
@@ -67,3 +80,5 @@ def Sistema_Boss_Fight():
             print(dialogosB[i])
             vidas[1] = Sistema_Vida(vidas[0])
         i += 1
+def desenhar_boss():
+    tela.blit(backgroundBoss, (0,0))
