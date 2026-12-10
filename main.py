@@ -19,7 +19,8 @@ preto = (0, 0, 0)
 estado = "menu"
 rodando = True
 relogio = pygame.time.Clock()
-
+#derrota
+from src.derrota import desenhar_derrota
 #personagem
 from src.player import Player, move, draw
 
@@ -64,7 +65,13 @@ while rodando:
             if total >= 500:
                 grupo_cupons.clear()
             if total < 0:
-                grupo_cupons.clear()     
+                #grupo_cupons.clear()
+                estado = "derrota"
+                desenhar_derrota(tela)
+                if evento.type == pygame.KEYDOWN:
+                    if evento.key == pygame.K_r:
+                        estado = "jogo"
+
         draw(Player, tela)
     
     pygame.display.flip()
