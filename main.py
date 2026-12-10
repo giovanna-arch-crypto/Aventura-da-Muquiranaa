@@ -7,7 +7,7 @@ altura = 600
 tela = pygame.display.set_mode((largura, altura))
 pygame.display.set_caption("Muquirana Life")
 #background
-background = pygame.image.load("")
+background = pygame.image.load("assets/backgrounds/fundo supermercado.png")
 background = pygame.transform.scale(
     background,
     (800, 600)
