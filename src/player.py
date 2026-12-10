@@ -30,8 +30,8 @@ def move(p):
         #bordas
         if p["rect"].left < 0:
             p["rect"].left = 0
-        if p["rect"].right > 550:
-            p["rect"].right = 550
+        if p["rect"].right > 450:
+            p["rect"].right = 450
         if p["rect"].top < 0:
             p["rect"].top = 0
         if p["rect"].bottom > 600:

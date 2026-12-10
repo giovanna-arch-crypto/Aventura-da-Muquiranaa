@@ -6,6 +6,12 @@ largura = 800
 altura = 600
 tela = pygame.display.set_mode((largura, altura))
 pygame.display.set_caption("Muquirana Life")
+#background
+background = pygame.image.load("")
+background = pygame.transform.scale(
+    background,
+    (800, 600)
+)
 #menu
 from src.menu import desenhar_menu, controle_menu, selec_opcao
 preto = (0, 0, 0)
@@ -44,10 +50,9 @@ while rodando:
     if estado == "menu":
         desenhar_menu(tela)
     elif estado == "jogo":
-        tela.fill((preto))
+        tela.blit(background)
         move(Player)
         dt = relogio.tick(60) / 1000.0
-        tela.fill(preto)
         texto = fonte.render(f"Pontuação: {total}", True, (255, 255, 255))
         tela.blit(texto, (10, 10))
         for i, cupom in enumerate(grupo_cupons):
