@@ -6,9 +6,17 @@ largura = 800
 altura = 600
 tela = pygame.display.set_mode((largura, altura))
 pygame.display.set_caption("Muquirana Life")
-
+#background
+background = pygame.image.load("assets/backgrounds/fundo supermercado.png")
+background = pygame.transform.scale(
+    background,
+    (800, 600)
+)
+#menu
+from src.menu import desenhar_menu, controle_menu, selec_opcao
 preto = (0, 0, 0)
 
+estado = "menu"
 rodando = True
 relogio = pygame.time.Clock()
 
@@ -21,7 +29,8 @@ grupo_cupons = []
 for i in range(4):
     cupom = criar_cupom()
     grupo_cupons.append(cupom) #vai criar um grupo que vai armazenar os 4 cupons
-
+#pausa
+from src.pausa import desenhar_pausa, controle_pausa, selec_opcaopausa
 #pontuação
 total = 0
 fonte = pygame.font.Font(None, 36) #pra mostrar a pontuação na tela
