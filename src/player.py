@@ -1,5 +1,5 @@
 import pygame
-style_sheet = pygame.image.load("Mulquirana-life/assets/backgrounds/style_sheet_mulkirana_limpo.png").convert_alpha()
+style_sheet = pygame.image.load("assets/backgrounds/style_sheet_mulkirana_limpo.png").convert_alpha()
 
 LARG_frame = style_sheet.get_width() // 8
 ALT_frame = style_sheet.get_height() // 3     

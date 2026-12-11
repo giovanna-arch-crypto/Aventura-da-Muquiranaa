@@ -13,7 +13,7 @@ import random
 import pygame
 
 #fundo
-backgroundBoss = pygame.image.load("Mulquirana-life/assets/backgrounds/gerente-bravo.jpg")
+backgroundBoss = pygame.image.load("assets/backgrounds/gerente-bravo.jpg")
 backgroundBoss = pygame.transform.scale(
     backgroundBoss,
     (800, 600)
@@ -24,7 +24,6 @@ preto = (0, 0, 0)
 vermelho = (180, 30, 30)
 verde = (0, 100,0)
 
-situação = True #pra saber se o player morreu ou não
 vidas = [1,1] #o primeiro é do player, o segundo é do boss
 rollP = 0 #rolagem do player
 rollB = 0 #rolagem do boss
