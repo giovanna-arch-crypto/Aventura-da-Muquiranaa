@@ -41,11 +41,20 @@ grupo_cupons = []
 for i in range(4):
     cupom = criar_cupom()
     grupo_cupons.append(cupom) #vai criar um grupo que vai armazenar os 4 cupons
+
 #pontuação
 total = 0
 fonte = pygame.font.Font(None, 36) #pra mostrar a pontuação na tela
 
+#boss
+from src.boss import desenhar_boss
+rodada = 0
+rollP = 0 #rolagem do player
+rollB = 0 #rolagem do boss
+rolagem = False
+resposta = ""
 
+#jogo
 while rodando:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
@@ -68,6 +77,15 @@ while rodando:
                         cupom = criar_cupom()
                         grupo_cupons.append(cupom)
                     estado = "jogo"
+        if estado == "boss":
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_RETURN and not rolagem:
+                    rollP = random.randint(1, 20) #rolagem do player
+                    rollB = random.randint(1,20) #rolagem do boss
+                    while rollP == rollB:
+                        rollP = random.randint(1, 20) #rolagem do player
+                        rollB = random.randint(1,20) #rolagem do boss
+                    rolagem = True
     #desenho do menu
     if estado == "menu":
         desenhar_menu(tela)
@@ -83,13 +101,15 @@ while rodando:
             if Player["rect"].colliderect(cupom["rect"]):  
                 total = soma(cupom["funcao"],total)
                 grupo_cupons[i] = criar_cupom()
-            if total >= 500:
-                grupo_cupons.clear()
+            if total >= 1:
+                estado = "boss"
             if total < 0:
                 estado = "derrota"
         draw(Player, tela)
     elif estado == "derrota":
         desenhar_derrota(tela)
+    elif estado == "boss":
+        desenhar_boss(tela)
     pygame.display.flip()
 
 
