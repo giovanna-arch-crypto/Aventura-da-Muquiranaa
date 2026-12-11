@@ -41,7 +41,7 @@ def Sistema_Boss_Fight():
         rolagem = False
         rolados = True
     if rollP > rollB:
-        print(dialogosP[0])
+        print(dialogoB[0])
         for i in range(3):
             print(dialogosP[0][i])
         resposta = int(input("Escolha sua resposta digitando 1, 2 ou 3:"))
