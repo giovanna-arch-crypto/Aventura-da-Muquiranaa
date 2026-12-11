@@ -49,11 +49,7 @@ total = 0
 fonte = pygame.font.Font(None, 36) #pra mostrar a pontuação na tela
 
 #boss
-from src.boss import desenhar_boss
-rodada = 0
-rollP = 0 #rolagem do player
-rollB = 0 #rolagem do boss
-rolagem = False
+import src.boss as boss
 resposta = ""
 
 #jogo
@@ -81,13 +77,10 @@ while rodando:
                     estado = "jogo"
         if estado == "boss":
             if evento.type == pygame.KEYDOWN:
-                if evento.key == pygame.K_RETURN and not rolagem:
-                    rollP = random.randint(1, 20) #rolagem do player
-                    rollB = random.randint(1,20) #rolagem do boss
-                    while rollP == rollB:
-                        rollP = random.randint(1, 20) #rolagem do player
-                        rollB = random.randint(1,20) #rolagem do boss
-                    rolagem = True
+                if evento.key == pygame.K_RETURN and not boss.rolagem:
+                    boss.rolagem = True
+                    boss.Sistema_Boss_Fight()
+                    
         elif estado == "jogo":
             if evento.type == pygame.KEYDOWN:
                 if evento.key == pygame.K_ESCAPE:
@@ -134,7 +127,9 @@ while rodando:
     elif estado == "derrota":
         desenhar_derrota(tela)
     elif estado == "boss":
-        desenhar_boss(tela)
+        boss.desenhar_boss(tela)
+        if boss.vidas[0] == 0:
+            estado = "derrota"
     elif estado == "pausado":
         desenhar_pausa(tela)
     pygame.display.flip()

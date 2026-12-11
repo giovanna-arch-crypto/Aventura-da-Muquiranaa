@@ -1,10 +1,9 @@
-def Sistema_Vida(dano, vida):
+def Sistema_Vida(vida):
     situação = True
-    if dano == True:
-        vida -= 1
-        if vida == 0:
-            situação = False
-            print("Game Over")
-        else:
-            situação = True
-            return vida
+    vida -= 1
+    return vida
+
+def Sistema_Vida_Boss(vida):
+    situaçãoboss = False
+    vida -= 1
+    return vida
