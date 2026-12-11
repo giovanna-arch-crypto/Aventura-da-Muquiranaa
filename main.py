@@ -119,7 +119,7 @@ while rodando:
             if Player["rect"].colliderect(cupom["rect"]):  
                 total = soma(cupom["funcao"],total)
                 grupo_cupons[i] = criar_cupom()
-            if total >= 1:
+            if total >= 500:
                 estado = "boss"
             if total < 0:
                 estado = "derrota"
