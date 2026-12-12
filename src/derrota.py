@@ -1,5 +1,5 @@
 derrota = {
-    "texto": "GAME OVER! Aperte R para tentar novamente!"
+    "texto": "Aperte R para reiniciar a fase!"
 }
 import pygame
 #cores
