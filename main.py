@@ -1,3 +1,4 @@
+import csv
 import pygame
 pygame.init()
 
@@ -21,7 +22,12 @@ background = pygame.transform.scale(
 from src.menu import desenhar_menu, controle_menu, selec_opcao
 preto = (0, 0, 0)
 
+#personagem
+from src.player import Player, move, draw
 
+
+chekpoint = ["boss"]
+fase = "cupons"
 estado = "menu"
 rodando = True
 relogio = pygame.time.Clock()
@@ -29,10 +35,6 @@ relogio = pygame.time.Clock()
 
 #derrota
 from src.derrota import desenhar_derrota
-
-
-#personagem
-from src.player import Player, move, draw
 
 
 #cupons
@@ -66,9 +68,24 @@ while rodando:
                         estado = "jogo"
                     elif resultado == "sair":
                         rodando = False
+        #verifica se ja aconteceu o boss
+        with open("checkpoint.csv", "r") as arq:
+            # est é estado, só abreviei pra não dar algum conflito
+            leitor = csv.reader(arq)
+            for linha in leitor:
+                for chefe in linha:
+                    if linha == "boss":
+                        estado == "boss"
         if estado == "derrota":
             if evento.type == pygame.KEYDOWN:
-                if evento.key == pygame.K_r:
+                if evento.key == pygame.K_r:       
+                    with open("checkpoint.csv", "r") as arq:
+                        leitor = csv.reader(arq)
+                        for linha in leitor:
+                            for chefe in linha:
+                                if linha == "boss":
+                                    estado == "boss"
+                else:
                     total = 0
                     grupo_cupons.clear()
                     for i in range(4):
@@ -76,6 +93,11 @@ while rodando:
                         grupo_cupons.append(cupom)
                     estado = "jogo"
         if estado == "boss":
+            #escreve a fase da personagem
+            with open("checkpoint.csv", "w") as arq:
+                escritor = csv.writer(arq)
+                arq.write("boss")
+
             if evento.type == pygame.KEYDOWN:
                 if evento.key == pygame.K_RETURN and not boss.rolagem:
                     boss.rolagem = True
