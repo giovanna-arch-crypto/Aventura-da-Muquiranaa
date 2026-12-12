@@ -32,19 +32,16 @@ Player = {
     "altura": 146,
     #velocidade
     "velocidade": 6.6,
-    #cor
-    "cor" : (255, 217, 0),
     "animacoes": {
         "parado" : parado,
         "correndo_direita" : correndo_direita,
         "correndo_esquerda" : correndo_esquerda,
     },
-
     "acao" : "parado",
     "frame_atual": 0, 
     "tempo_animacao" : 0,
     "rect" : pygame.Rect(300, 400, 60, 76)
-}
+    }
     #retangulo
 Player["rect"] = pygame.Rect(
     Player["x"],
@@ -65,7 +62,7 @@ def move(p):
         if p["rect"].left < 0:
             p["rect"].left = 0
         if p["rect"].right > 550:
-            p["rect"].right = 500
+            p["rect"].right = 550
         if p["rect"].top < 0:
             p["rect"].top = 0
         if p["rect"].bottom > 600:
