@@ -85,13 +85,13 @@ while rodando:
                             for chefe in linha:
                                 if linha == "boss":
                                     estado == "boss"
-                else:
-                    total = 0
-                    grupo_cupons.clear()
-                    for i in range(4):
-                        cupom = criar_cupom()
-                        grupo_cupons.append(cupom)
-                    estado = "jogo"
+                                else:
+                                    total = 0
+                                    grupo_cupons.clear()
+                                    for i in range(4):
+                                        cupom = criar_cupom()
+                                        grupo_cupons.append(cupom)
+                                    estado = "jogo"
         if estado == "boss":
             #escreve a fase da personagem
             with open("checkpoint.csv", "w") as arq:
@@ -126,6 +126,8 @@ while rodando:
                         estado = "menu"
                     elif resultado == "sair":
                         rodando = False
+                    elif resultado == "reiniciar":
+                        estado = "derrota"
     #desenho do menu
     if estado == "menu":
         desenhar_menu(tela)
