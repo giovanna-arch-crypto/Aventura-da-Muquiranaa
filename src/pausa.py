@@ -3,7 +3,7 @@ import pygame
 
 #configs
 pause = {
-    "opcoes": ["CONTINUAR", "MENU INICIAL", "SAIR"],
+    "opcoes": ["CONTINUAR", "MENU INICIAL", "REINICIAR", "SAIR"],
     "selecionado": 0
 }
 
@@ -46,4 +46,6 @@ def selec_opcaopausa():
     elif selecionado == 1:
         return "menu"
     elif selecionado == 2:
+        return "reiniciar"
+    elif selecionado == 3:
         return "sair"
